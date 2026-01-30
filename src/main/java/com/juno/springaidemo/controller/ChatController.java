@@ -22,7 +22,7 @@ public class ChatController {
 
     }
 
-    @GetMapping("/poenai/chat")
+    @GetMapping("/openai/chat")
     public String chatOpenAi(@RequestParam("message") String message) {
         return openAiChatClient.prompt(message).call().content();
     }
