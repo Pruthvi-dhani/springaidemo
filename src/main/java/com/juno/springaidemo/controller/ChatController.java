@@ -31,4 +31,17 @@ public class ChatController {
     public String chatOllama(@RequestParam("message") String message) {
         return ollamaChatClient.prompt(message).call().content();
     }
+
+    @GetMapping("/hrpolicy/chat")
+    public String chatOpenAiHrPolicy(@RequestParam("message") String message) {
+        return openAiChatClient.prompt()
+                .system("""
+                        You are an internal HR assistant. Your role is to help employees with questions related
+                        to HR policies such as leave policies, working hours, benefits system, code of conduct, etc.
+                        If a user asks for any help outside of these topics, kindly inform them that you can only
+                        assist with queries related to HR policies.
+                        """)
+                .user(message)
+                .call().content();
+    }
 }
