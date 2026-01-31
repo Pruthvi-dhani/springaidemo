@@ -15,11 +15,14 @@ public class ChatController {
 
     private final ChatClient ollamaChatClient;
 
+    private final ChatClient hrOpenAiChatClient;
+
     public ChatController(@Qualifier("openAiChatClient") ChatClient openAiChatClient,
-                          @Qualifier("ollamaChatClient") ChatClient ollamaChatClient) {
+                          @Qualifier("ollamaChatClient") ChatClient ollamaChatClient,
+                          @Qualifier("hrOpenAiChatClient") ChatClient hrOpenAiChatClient) {
         this.openAiChatClient = openAiChatClient;
         this.ollamaChatClient = ollamaChatClient;
-
+        this.hrOpenAiChatClient = hrOpenAiChatClient;
     }
 
     @GetMapping("/openai/chat")
@@ -34,14 +37,9 @@ public class ChatController {
 
     @GetMapping("/hrpolicy/chat")
     public String chatOpenAiHrPolicy(@RequestParam("message") String message) {
-        return openAiChatClient.prompt()
-                .system("""
-                        You are an internal HR assistant. Your role is to help employees with questions related
-                        to HR policies such as leave policies, working hours, benefits system, code of conduct, etc.
-                        If a user asks for any help outside of these topics, kindly inform them that you can only
-                        assist with queries related to HR policies.
-                        """)
+        return hrOpenAiChatClient.prompt()
                 .user(message)
-                .call().content();
+                .call()
+                .content();
     }
 }

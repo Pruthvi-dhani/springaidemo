@@ -19,4 +19,16 @@ public class ChatClientConfig {
     public ChatClient ollamaChatClient(@Autowired OllamaChatModel ollamaChatModel) {
         return ChatClient.builder(ollamaChatModel).build();
     }
+
+    @Bean
+    public ChatClient hrOpenAiChatClient(@Autowired OpenAiChatModel openAiChatModel) {
+        return ChatClient.builder(openAiChatModel)
+                .defaultSystem("""
+                        You are an internal HR assistant. Your role is to help employees with questions related
+                        to HR policies such as leave policies, working hours, benefits system, code of conduct, etc.
+                        If a user asks for any help outside of these topics, kindly inform them that you can only
+                        assist with queries related to HR policies.
+                        """)
+                .build();
+    }
 }

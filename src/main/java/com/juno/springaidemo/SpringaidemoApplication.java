@@ -9,5 +9,4 @@ public class SpringaidemoApplication {
 	static void main(String[] args) {
 		SpringApplication.run(SpringaidemoApplication.class, args);
 	}
-
 }
